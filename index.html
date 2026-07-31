@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Good Girl Podcast - Anonymous Confessions</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#111;
+  color:#f5f5f5;
+  font-family:Arial,Helvetica,sans-serif;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  padding:24px 16px;
+}
+.card{
+  width:100%;
+  max-width:760px;
+  background:#1b1b1b;
+  border:1px solid #c9a227;
+  border-radius:16px;
+  padding:24px;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+h1,h2{color:#d4af37;margin-top:0}
+.intro{line-height:1.6}
+.choice{
+  display:block;
+  width:100%;
+  margin:12px 0;
+  padding:16px;
+  background:#d4af37;
+  color:#111;
+  border:none;
+  border-radius:10px;
+  font-size:16px;
+  font-weight:700;
+  cursor:pointer;
+}
+.choice:hover,.choice:focus{filter:brightness(1.08)}
+#formSection{display:none}
+textarea{
+  width:100%;
+  min-height:280px;
+  resize:vertical;
+  border-radius:10px;
+  border:1px solid #aaa;
+  padding:14px;
+  font-size:16px;
+  line-height:1.5;
+}
+.submit-btn,.back-btn{
+  width:100%;
+  margin-top:14px;
+  padding:15px;
+  border:none;
+  border-radius:10px;
+  font-weight:700;
+  font-size:16px;
+  cursor:pointer;
+}
+.submit-btn{background:#d4af37;color:#111}
+.back-btn{background:#333;color:#fff}
+.small{font-size:13px;color:#ccc;line-height:1.5}
+</style>
+</head>
+<body>
+<main class="card">
+  <section id="menuSection">
+    <h1>🎙️ The Good Girl Podcast</h1>
+    <p class="intro"><strong>Anonymous Confessions</strong><br>
+    No names. No judgment. Tell your story. Identifying details may be removed before being featured.</p>
+
+    <h2>What would you like to share?</h2>
+
+    <button type="button" class="choice"
+      data-category="One Night Stand"
+      data-prompt="Tell me about a one-night stand you'll never forget.">
+      💋 One Night Stand Story
+    </button>
+
+    <button type="button" class="choice"
+      data-category="Cheating"
+      data-prompt="Tell me about a time you cheated or got cheated on.">
+      💔 I Cheated / I Got Cheated On
+    </button>
+
+    <button type="button" class="choice"
+      data-category="Confession"
+      data-prompt="Tell me a confession. What's something you've never told anyone?">
+      🤫 Anonymous Confession
+    </button>
+
+    <button type="button" class="choice"
+      data-category="Parents Never Found Out"
+      data-prompt="Tell me something you did while living at home that your parents never found out about.">
+      🏠 Parents Never Found Out
+    </button>
+  </section>
+
+  <section id="formSection">
+    <h2 id="promptHeading"></h2>
+
+    <form action="https://formsubmit.co/Laquelmusic@gmail.com" method="POST">
+      <input type="hidden" name="_subject" id="emailSubject" value="New Anonymous Podcast Submission">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" id="categoryInput" name="Category" value="">
+
+      <label for="story"><strong>Your Story</strong></label>
+      <textarea id="story" name="Story" required placeholder="Share your full story here..."></textarea>
+
+      <label style="display:block;margin-top:14px">
+        <input type="checkbox" name="Permission to read on podcast" value="Yes" required>
+        I give permission for my anonymous story to be read or discussed on the podcast.
+      </label>
+
+      <button type="submit" class="submit-btn">Submit Anonymously</button>
+      <button type="button" class="back-btn" id="backButton">← Choose a Different Category</button>
+    </form>
+
+    <p class="small">This form does not ask for your name, phone number, or email address.</p>
+  </section>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const menuSection = document.getElementById("menuSection");
+  const formSection = document.getElementById("formSection");
+  const promptHeading = document.getElementById("promptHeading");
+  const categoryInput = document.getElementById("categoryInput");
+  const emailSubject = document.getElementById("emailSubject");
+  const story = document.getElementById("story");
+  const backButton = document.getElementById("backButton");
+  const choices = document.querySelectorAll(".choice");
+
+  choices.forEach(function (button) {
+    button.addEventListener("click", function () {
+      const category = button.getAttribute("data-category");
+      const prompt = button.getAttribute("data-prompt");
+
+      categoryInput.value = category;
+      promptHeading.textContent = prompt;
+      emailSubject.value = "New Anonymous Story: " + category;
+
+      menuSection.style.display = "none";
+      formSection.style.display = "block";
+      story.focus();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+
+  backButton.addEventListener("click", function () {
+    formSection.style.display = "none";
+    menuSection.style.display = "block";
+    story.value = "";
+    categoryInput.value = "";
+    promptHeading.textContent = "";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
+</script>
+</body>
+</html>
